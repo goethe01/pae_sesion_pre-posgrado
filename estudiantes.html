@@ -1345,6 +1345,315 @@
             text-decoration: underline;
         }
     </style>
+
+    <!-- ============================================================
+         SISTEMA DE DISEÑO UNAL SEDE MEDELLÍN
+         Capa de estilos que reemplaza la paleta amarilla por la
+         institucional y aplica tipografía, escala y estados del
+         sistema. No cambia la estructura ni la maquetación.
+    ============================================================ -->
+    <style>
+        /* ---- Tipografía institucional: Ancízar Sans ---- */
+        @font-face { font-family: "Ancizar_sans"; src: url("fonts/ancizar-sans-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+        @font-face { font-family: "Ancizar_sans"; src: url("fonts/ancizar-sans-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+        @font-face { font-family: "Ancizar_sans"; src: url("fonts/ancizar-sans-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+        :root {
+            /* Paleta oficial */
+            --azul-profundo: #06132D;
+            --azul-titulo: #024060;
+            --azul-subtitulo: #017275;
+            --verde-teal: #00A48A;
+            --verde-teal-texto: #007561;
+            --verde-oliva: #9AB147;
+            --amarillo: #F7F874;
+            --fondo: #F0EEE9;
+            --texto-cuerpo: #2F3233;
+            --texto-caption: #565656;
+            --borde: #D9E4EA;
+            --blanco: #FFFFFF;
+
+            /* Escala tipográfica fluida */
+            --fs-h1: clamp(30px, 25.86px + 1.11vw, 40px);  --lh-h1: clamp(38px, 33.86px + 1.11vw, 48px);
+            --fs-h2: clamp(26px, 23.51px + 0.66vw, 32px);  --lh-h2: clamp(34px, 31.51px + 0.66vw, 40px);
+            --fs-h3: clamp(22px, 20.34px + 0.44vw, 26px);  --lh-h3: clamp(30px, 28.34px + 0.44vw, 34px);
+            --fs-h4: clamp(20px, 19.17px + 0.22vw, 22px);  --lh-h4: clamp(28px, 27.17px + 0.22vw, 30px);
+
+            --grad-institucional: linear-gradient(90deg,
+                var(--azul-profundo) 0%, var(--azul-titulo) 25%,
+                var(--verde-teal) 55%, var(--verde-oliva) 80%, var(--amarillo) 100%);
+            --font-principal: "Ancizar_sans", "Ancízar Sans", Tahoma, Geneva, sans-serif;
+
+            --dur-micro: 120ms;
+            --dur-corta: 180ms;
+
+            /* Variables de la página, remapeadas al sistema */
+            --primary: var(--verde-teal);
+            --primary-dark: var(--verde-teal-texto);
+            --primary-light: #E3F4F0;
+            --text: var(--texto-cuerpo);
+            --text-soft: var(--texto-caption);
+            --text-on-primary: var(--blanco);
+            --border: var(--borde);
+            --background-soft: var(--fondo);
+            --background-color: var(--fondo);
+            --link-color: var(--verde-teal-texto);
+            --text-color: var(--texto-cuerpo);
+            --radius: 10px;
+            --shadow: 0 12px 35px rgba(6, 19, 45, 0.08);
+        }
+
+        /* ---- Base ---- */
+        .unal-app {
+            font-family: var(--font-principal);
+            color: var(--texto-cuerpo);
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .unal-app h1, .unal-app h2, .unal-app h3,
+        .unal-app h4, .unal-app h5, .unal-app h6 {
+            font-family: var(--font-principal);
+            font-weight: 700;
+        }
+
+        .unal-app a:focus-visible,
+        .unal-app button:focus-visible,
+        .unal-app summary:focus-visible {
+            outline: 2px solid var(--verde-teal);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Menú desplegable de la plantilla */
+        .dropdown-menu li:hover a,
+        .dropdown-menu a:hover,
+        .dropdown-item:hover { color: var(--blanco) !important; }
+
+        /* ---- Bandas ---- */
+        .unal-app .band--cream { background: var(--fondo); }
+        .unal-app .band--soft { background: var(--fondo); }
+        .unal-app .band--white { background: var(--blanco); }
+
+        /* ---- Hero ---- */
+        .unal-app .hero {
+            background: var(--azul-profundo);
+            border-bottom: 6px solid transparent;
+            border-image: var(--grad-institucional) 1;
+        }
+        .unal-app .hero::before {
+            background:
+                linear-gradient(90deg, rgba(6, 19, 45, 0.92) 0%, rgba(2, 64, 96, 0.70) 45%, rgba(2, 64, 96, 0.25) 100%),
+                linear-gradient(0deg, rgba(6, 19, 45, 0.50) 0%, rgba(6, 19, 45, 0) 40%);
+        }
+        @media (max-width: 768px) {
+            .unal-app .hero::before { background: rgba(6, 19, 45, 0.78); }
+        }
+        .unal-app .hero h1 {
+            font-size: var(--fs-h1);
+            line-height: var(--lh-h1);
+            letter-spacing: 0;
+        }
+        @media (max-width: 768px) {
+            .unal-app .hero h1 { font-size: var(--fs-h1); }
+        }
+        .unal-app .hero p { font-size: 16px; line-height: 26px; }
+
+        .unal-app .eyebrow {
+            border-radius: 4px;
+            background: var(--primary-light);
+            color: var(--verde-teal-texto);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .unal-app .hero .eyebrow {
+            background: var(--verde-teal);
+            color: var(--blanco);
+        }
+
+        /* ---- Botones ---- */
+        .unal-app .btn {
+            font-family: var(--font-principal);
+            font-size: 15px;
+            border-radius: 8px;
+            transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease,
+                        border-color var(--dur-micro) ease, transform var(--dur-micro) ease;
+        }
+        .unal-app .hero-buttons .btn { font-size: 16px; }
+        .unal-app .btn-primary {
+            background: var(--verde-teal);
+            color: var(--blanco);
+        }
+        .unal-app .btn-primary:hover {
+            background: var(--azul-titulo);
+            color: var(--blanco);
+            transform: none;
+        }
+        .unal-app .btn-primary:active { transform: translateY(1px); }
+        .unal-app .btn-secondary {
+            background: transparent;
+            color: var(--verde-teal-texto);
+            border: 2px solid var(--verde-teal);
+        }
+        .unal-app .btn-secondary:hover {
+            background: var(--verde-teal);
+            border-color: var(--verde-teal);
+            color: var(--blanco);
+        }
+        .unal-app .hero .btn-secondary { border-width: 2px; }
+
+        /* ---- Encabezados de sección ---- */
+        .unal-app .section-tag {
+            color: var(--verde-teal-texto);
+            font-size: 13px;
+            letter-spacing: 0.08em;
+        }
+        .unal-app .section-tag::before {
+            height: 3px;
+            background: var(--grad-institucional);
+        }
+        .unal-app .section-heading h2,
+        .unal-app .contact-box h2 {
+            font-size: var(--fs-h2);
+            line-height: var(--lh-h2);
+            letter-spacing: 0;
+            color: var(--azul-titulo);
+        }
+        .unal-app .section-heading p { font-size: 16px; line-height: 26px; }
+
+        /* ---- Admisión ---- */
+        .unal-app .admission-block-heading > span { color: var(--verde-teal-texto); font-size: 13px; }
+        .unal-app .admission-block-heading h3 {
+            font-size: var(--fs-h3);
+            line-height: var(--lh-h3);
+            color: var(--azul-subtitulo);
+        }
+        .unal-app .admission-card,
+        .unal-app .special-admission-card,
+        .unal-app .test-card { border-radius: 10px; }
+        .unal-app .admission-card:hover,
+        .unal-app .test-card:hover { box-shadow: 0 10px 28px rgba(6, 19, 45, 0.08); }
+        .unal-app .admission-icon,
+        .unal-app .test-card > i:first-child {
+            background: var(--primary-light);
+            color: var(--verde-teal-texto);
+        }
+        .unal-app .admission-card h4,
+        .unal-app .special-admission-card h4,
+        .unal-app .test-card h4,
+        .unal-app .hub-card h3 {
+            font-size: 18px;
+            line-height: 26px;
+            color: var(--azul-titulo);
+        }
+        .unal-app .admission-card-featured { background: var(--blanco); }
+        .unal-app .admission-card-featured h4 { font-size: var(--fs-h4); line-height: var(--lh-h4); }
+        .unal-app .admission-card p,
+        .unal-app .special-admission-card p,
+        .unal-app .hub-card p,
+        .unal-app details p {
+            font-size: 14px;
+            line-height: 20px;
+            color: var(--texto-caption);
+        }
+        .unal-app .test-card p { font-size: 13px; color: var(--texto-caption); }
+        .unal-app .admission-link,
+        .unal-app .special-main-link,
+        .unal-app .hub-card span { color: var(--verde-teal-texto); font-size: 14px; }
+        .unal-app .admission-card:hover .admission-link,
+        .unal-app .special-main-link:hover { color: var(--azul-titulo); }
+        .unal-app .special-admission-card { background: var(--blanco); }
+        .unal-app .special-code { color: var(--verde-teal-texto); }
+        .unal-app .special-links a { border-top-color: var(--borde); color: var(--texto-cuerpo); font-size: 14px; }
+        .unal-app .special-links a:hover { color: var(--verde-teal-texto); }
+
+        /* CTA del portal */
+        .unal-app .admission-cta {
+            background: linear-gradient(135deg, var(--azul-profundo) 0%, var(--azul-titulo) 100%);
+        }
+        .unal-app .admission-cta h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); }
+        .unal-app .admission-cta p { color: rgba(255, 255, 255, 0.85); }
+
+        /* ---- Servicios (hub) ---- */
+        .unal-app .hub-icon { background: var(--primary-light); color: var(--verde-teal-texto); }
+        .unal-app .hub-card:hover { border-color: var(--verde-teal); }
+
+        /* ---- FAQ ---- */
+        .unal-app summary { color: var(--azul-titulo); font-size: 18px; line-height: 26px; }
+        .unal-app summary:hover { color: var(--verde-teal-texto); }
+        .unal-app details p a {
+            color: var(--verde-teal-texto);
+            text-decoration-thickness: 1px;
+            text-underline-offset: 3px;
+        }
+        .unal-app details p a:hover,
+        .unal-app details p a:focus-visible {
+            color: var(--azul-titulo);
+            text-decoration-thickness: 3px;
+            text-underline-offset: 4px;
+        }
+
+        /* ---- Contacto ---- */
+        .unal-app .contact-band {
+            background: var(--azul-titulo);
+            border-top: 6px solid transparent;
+            border-image: var(--grad-institucional) 1;
+        }
+        .unal-app .contact-box,
+        .unal-app .contact-box h2 { color: var(--blanco); }
+        .unal-app .section-tag.light { color: var(--blanco); opacity: 0.9; }
+        .unal-app .section-tag.light::before { background: var(--verde-oliva); }
+        .unal-app .contact-box p { color: rgba(255, 255, 255, 0.85); font-size: 16px; line-height: 26px; }
+        .unal-app .contact-options a {
+            border-color: rgba(255, 255, 255, 0.18);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08) !important;
+            color: var(--blanco) !important;
+        }
+        .unal-app .contact-options a:hover { background: rgba(255, 255, 255, 0.16) !important; }
+        .unal-app .contact-options i { background: var(--verde-teal); color: var(--blanco); }
+        .unal-app .contact-options strong { font-size: 15px; }
+        .unal-app .contact-options span { color: rgba(255, 255, 255, 0.78); font-size: 13px; }
+
+        /* ---- Modales ---- */
+        .unal-app .modal-overlay { background: rgba(6, 19, 45, 0.6); }
+        .unal-app .modal-content { border-radius: 12px; box-shadow: 0 25px 70px rgba(6, 19, 45, 0.25); }
+        .unal-app .modal-close { background: var(--fondo); color: var(--azul-titulo); }
+        .unal-app .modal-close:hover { background: var(--borde); }
+        .unal-app .modal-icon,
+        .unal-app .date-group-icon { background: var(--primary-light); color: var(--verde-teal-texto); }
+        .unal-app .modal-label,
+        .unal-app .modal-group-title,
+        .unal-app .date-group-header span { color: var(--verde-teal-texto); font-size: 12px; letter-spacing: 0.06em; }
+        .unal-app .modal-header h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); color: var(--azul-titulo); }
+        .unal-app .modal-intro { font-size: 16px; line-height: 26px; }
+        .unal-app .modal-link,
+        .unal-app .date-item { border-radius: 10px; }
+        .unal-app .modal-link strong,
+        .unal-app .date-item strong { font-size: 15px; color: var(--azul-titulo); }
+        .unal-app .modal-link span,
+        .unal-app .date-item span { font-size: 13px; color: var(--texto-caption); }
+        .unal-app .modal-link:hover,
+        .unal-app .date-item:hover,
+        .unal-app .modal-link--featured { background: #F2FAF8; border-color: var(--verde-teal); }
+        .unal-app .modal-link > i,
+        .unal-app .date-item > i,
+        .unal-app .date-marker,
+        .unal-app .modal-tip > i { color: var(--verde-teal-texto); }
+        .unal-app .modal-tip { background: var(--primary-light); border-left: 4px solid var(--verde-teal); border-radius: 8px; }
+        .unal-app .modal-tip strong { color: var(--azul-titulo); font-size: 14px; }
+        .unal-app .modal-tip p { color: var(--texto-cuerpo); font-size: 13px; }
+        .unal-app .date-group-header h3 { font-size: 18px; line-height: 26px; color: var(--azul-subtitulo); }
+        .unal-app .pill,
+        .unal-app .modal-link .pill,
+        .unal-app .modal-link .step-num { background: var(--verde-teal-texto); color: var(--blanco); }
+        .unal-app .step-num { color: var(--verde-teal-texto); }
+
+        @media (max-width: 768px) {
+            .unal-app .modal-header h2 { font-size: var(--fs-h3); }
+        }
+    </style>
 </head>
 
 <body class="home">
