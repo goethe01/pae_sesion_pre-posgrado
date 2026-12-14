@@ -16,7 +16,8 @@
            Un solo bloque de estilos. Todo está encapsulado en .unal-app
            (sin :root) para no chocar con la plantilla de Joomla.
         ===================================================================== */
-        @import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@300;400;700&display=swap");
+        /* En Joomla la plantilla ya carga Ancizar Sans: este @import se puede quitar al montar. */
+        @import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@400;700&display=swap");
 
         /* ---------- Escudo anti-Joomla (igual que el Home de Minas) ---------- */
         body {
@@ -480,7 +481,7 @@
             font-size: 1.25rem;
         }
 
-        .unal-app .admission-card h4 {
+        .unal-app .admission-card h3 {
             margin-bottom: 9px !important;
             color: var(--azul);
             font-size: 1.05rem !important;
@@ -523,7 +524,7 @@
             font-size: 1.5rem;
         }
 
-        .unal-app .admission-card-featured h4 {
+        .unal-app .admission-card-featured h3 {
             font-size: 1.2rem !important;
         }
 
@@ -582,6 +583,7 @@
 
         .unal-app details p a:hover {
             color: var(--azul);
+            text-decoration: underline;
         }
 
         /* =====================================================================
@@ -1077,7 +1079,7 @@
                             href="https://minas.medellin.unal.edu.co/bienestar/salud">
                             <div class="admission-icon"><i class="fa-solid fa-kit-medical"></i></div>
                             <div>
-                                <h4>Primeros auxilios · Bloque M9, oficina 101</h4>
+                                <h3>Primeros auxilios · Bloque M9, oficina 101</h3>
                                 <p>Atención prehospitalaria para malestar, trauma, urgencias y emergencias; también
                                     inyectología (con fórmula médica) y toma de signos vitales.
                                     <strong>Lunes a viernes 6:00 a.m. – 9:00 p.m. · Sábados 7:00 a.m. – 1:00 p.m.</strong><br>
@@ -1092,7 +1094,7 @@
                         <div class="admission-grid">
                             <a class="admission-card" href="https://minas.medellin.unal.edu.co/bienestar/deportes#horarios">
                                 <div class="admission-icon"><i class="fa-solid fa-dumbbell"></i></div>
-                                <h4>Gimnasio · Bloque M10</h4>
+                                <h3>Gimnasio · Bloque M10</h3>
                                 <p>Gimnasio renovado, con instructor en horario de atención.<br>
                                     <strong>Lun – Jue:</strong> 9:00 a.m. – 12:00 m. y 1:00 – 7:00 p.m.<br>
                                     <strong>Viernes:</strong> 8:00 a.m. – 1:00 p.m.<br>
@@ -1102,7 +1104,7 @@
                             <a class="admission-card"
                                 href="https://docs.google.com/forms/d/e/1FAIpQLSfUpOaUGqNui1tlbASRfnAvB1DbD7397qujLbh0ws1uST8QoQ/viewform">
                                 <div class="admission-icon"><i class="fa-solid fa-people-group"></i></div>
-                                <h4>Sala de reuniones · Bloque M9</h4>
+                                <h3>Sala de reuniones · Bloque M9</h3>
                                 <p>Sala que puedes reservar para actividades de grupos estudiantiles. Revisa primero el
                                     calendario de disponibilidad en la página de Acompañamiento Integral y luego haz la
                                     reserva en el formulario.</p>
@@ -1110,7 +1112,7 @@
                             </a>
                             <a class="admission-card" href="#modal-carne">
                                 <div class="admission-icon"><i class="fa-solid fa-id-card"></i></div>
-                                <h4>Carné estudiantil</h4>
+                                <h3>Carné estudiantil</h3>
                                 <p>Lo necesitas para entrar a la Universidad, sacar libros y pedir implementos
                                     deportivos. Mira cómo obtenerlo, revalidarlo o reponerlo.</p>
                                 <span class="admission-link">Ver información del carné <i class="fa-solid fa-arrow-right"></i></span>
@@ -1230,13 +1232,13 @@
 
             <!-- MODAL ESTUDIANTE NUEVO -->
             <div class="modal" id="modal-nuevo">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-nuevo-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-compass"></i></div>
                         <div><span class="modal-label">Estudiante nuevo</span>
-                            <h2>Primeros pasos en la UNAL</h2>
+                            <h2 id="modal-nuevo-titulo">Primeros pasos en la UNAL</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Si acabas de ingresar, a pregrado o a posgrado, empieza por estos pasos.</p>
@@ -1278,13 +1280,13 @@
 
             <!-- MODAL ACADÉMICO -->
             <div class="modal" id="modal-academico">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-academico-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                         <div><span class="modal-label">Vida académica</span>
-                            <h2>Gestiona tu información académica</h2>
+                            <h2 id="modal-academico-titulo">Gestiona tu información académica</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Consulta los principales recursos relacionados con tu proceso académico.</p>
@@ -1319,13 +1321,13 @@
 
             <!-- MODAL BIENESTAR -->
             <div class="modal" id="modal-bienestar">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-bienestar-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-heart-pulse"></i></div>
                         <div><span class="modal-label">Bienestar Universitario</span>
-                            <h2>Bienestar y apoyos</h2>
+                            <h2 id="modal-bienestar-titulo">Bienestar y apoyos</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Servicios para tu bienestar y permanencia. Oficina de Bienestar de la
@@ -1372,13 +1374,13 @@
 
             <!-- MODAL TRÁMITES -->
             <div class="modal" id="modal-tramites">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-tramites-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-file-lines"></i></div>
                         <div><span class="modal-label">Facultad de Minas</span>
-                            <h2>Trámites estudiantiles</h2>
+                            <h2 id="modal-tramites-titulo">Trámites estudiantiles</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Consulta los principales trámites y solicitudes estudiantiles.</p>
@@ -1440,13 +1442,13 @@
 
             <!-- MODAL OPORTUNIDADES -->
             <div class="modal" id="modal-oportunidades">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-oportunidades-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-earth-americas"></i></div>
                         <div><span class="modal-label">Convocatorias</span>
-                            <h2>Oportunidades para estudiantes</h2>
+                            <h2 id="modal-oportunidades-titulo">Oportunidades para estudiantes</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Explora oportunidades académicas, profesionales y de movilidad, incluidas
@@ -1480,13 +1482,13 @@
 
             <!-- MODAL HERRAMIENTAS -->
             <div class="modal" id="modal-herramientas">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-herramientas-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-laptop-code"></i></div>
                         <div><span class="modal-label">Recursos digitales</span>
-                            <h2>Herramientas institucionales</h2>
+                            <h2 id="modal-herramientas-titulo">Herramientas institucionales</h2>
                         </div>
                     </div>
                     <p class="modal-intro">Las plataformas que vas a usar y para qué sirve cada una.</p>
@@ -1540,13 +1542,13 @@
 
             <!-- MODAL ADMISIONES Y PROGRAMAS -->
             <div class="modal" id="modal-admisiones">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-admisiones-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-calendar-days"></i></div>
                         <div><span class="modal-label">Admisiones</span>
-                            <h2>Admisiones y programas</h2>
+                            <h2 id="modal-admisiones-titulo">Admisiones y programas</h2>
                         </div>
                     </div>
                     <p class="modal-intro">La información de cada programa la publica la Vicedecanatura Académica; el
@@ -1593,13 +1595,13 @@
 
             <!-- MODAL CARNÉ -->
             <div class="modal" id="modal-carne">
-                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
-                <div class="modal-content">
+                <a class="modal-overlay" href="#cerrar" tabindex="-1" aria-hidden="true"></a>
+                <div class="modal-content" role="dialog" aria-labelledby="modal-carne-titulo">
                     <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-id-card"></i></div>
                         <div><span class="modal-label">Registro y Matrícula</span>
-                            <h2>Carné estudiantil</h2>
+                            <h2 id="modal-carne-titulo">Carné estudiantil</h2>
                         </div>
                     </div>
                     <p class="modal-intro">El carné te identifica como estudiante. Lo necesitas para entrar a la
