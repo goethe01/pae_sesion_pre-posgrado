@@ -194,6 +194,14 @@
             will-change: opacity, transform;
         }
 
+        /* Fotos del hero. AL MONTAR EN JOOMLA: cambiar estas 4 rutas por la dirección
+           completa de cada foto en la carpeta de medios (una ruta relativa como
+           img/... no funciona dentro de un artículo). */
+        .unal-app .hero-bg__slide:nth-child(1) { background-image: url("img/induccion-pregrado-2026.webp"); }
+        .unal-app .hero-bg__slide:nth-child(2) { background-image: url("img/induccion-posgrado-2026.webp"); }
+        .unal-app .hero-bg__slide:nth-child(3) { background-image: url("img/hero-arco-minas.webp"); }
+        .unal-app .hero-bg__slide:nth-child(4) { background-image: url("img/mural-cupula.webp"); }
+
         /* 4 imágenes x 6 s cada una = ciclo de 24 s */
         .unal-app .hero-bg__slide:nth-child(1) { animation-delay: 0s; }
         .unal-app .hero-bg__slide:nth-child(2) { animation-delay: 6s; }
@@ -659,6 +667,8 @@
             padding: 25px;
         }
 
+        /* Se cierra con href="#cerrar": como ese id no existe, la ventana se oculta
+           y el navegador no mueve la página. */
         .unal-app .modal:target {
             display: flex;
         }
@@ -972,10 +982,10 @@
             =========================================== -->
             <section class="hero" id="inicio">
                 <div class="hero-bg" aria-hidden="true">
-                    <div class="hero-bg__slide" style="background-image: url('img/inducciones_Pregrado_2026_14.jpg.jpeg');"></div>
-                    <div class="hero-bg__slide" style="background-image: url('img/Induccion_Posgrados_202602_02.jpg.jpeg');"></div>
-                    <div class="hero-bg__slide" style="background-image: url('img/hero-arco-minas.webp');"></div>
-                    <div class="hero-bg__slide" style="background-image: url('img/mural-cupula.webp');"></div>
+                    <div class="hero-bg__slide"></div>
+                    <div class="hero-bg__slide"></div>
+                    <div class="hero-bg__slide"></div>
+                    <div class="hero-bg__slide"></div>
                 </div>
                 <div class="hero-content">
                     <h1>Información para estudiantes</h1>
@@ -1191,7 +1201,7 @@
                             </a>
                             <a href="https://registroymatricula.medellin.unal.edu.co/">
                                 <i class="fa-solid fa-file-circle-check"></i>
-                                <div><strong>Registro y Matrícula</strong><span>(604) 430 9666 · pregrado_med@ ·
+                                <div><strong>Registro y Matrícula</strong><span>(604) 430 9666 · pregrado_med@unal.edu.co ·
                                         posgrado_med@unal.edu.co</span></div>
                             </a>
                             <a href="tel:+576044255000">
@@ -1211,9 +1221,9 @@
 
             <!-- MODAL ESTUDIANTE NUEVO -->
             <div class="modal" id="modal-nuevo">
-                <a class="modal-overlay" href="#inicio" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#inicio" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-compass"></i></div>
                         <div><span class="modal-label">Estudiante nuevo</span>
@@ -1259,9 +1269,9 @@
 
             <!-- MODAL ACADÉMICO -->
             <div class="modal" id="modal-academico">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-graduation-cap"></i></div>
                         <div><span class="modal-label">Vida académica</span>
@@ -1300,9 +1310,9 @@
 
             <!-- MODAL BIENESTAR -->
             <div class="modal" id="modal-bienestar">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-heart-pulse"></i></div>
                         <div><span class="modal-label">Bienestar Universitario</span>
@@ -1353,9 +1363,9 @@
 
             <!-- MODAL TRÁMITES -->
             <div class="modal" id="modal-tramites">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-file-lines"></i></div>
                         <div><span class="modal-label">Facultad de Minas</span>
@@ -1421,9 +1431,9 @@
 
             <!-- MODAL OPORTUNIDADES -->
             <div class="modal" id="modal-oportunidades">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-earth-americas"></i></div>
                         <div><span class="modal-label">Convocatorias</span>
@@ -1461,9 +1471,9 @@
 
             <!-- MODAL HERRAMIENTAS -->
             <div class="modal" id="modal-herramientas">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-laptop-code"></i></div>
                         <div><span class="modal-label">Recursos digitales</span>
@@ -1521,9 +1531,9 @@
 
             <!-- MODAL ADMISIONES Y PROGRAMAS -->
             <div class="modal" id="modal-admisiones">
-                <a class="modal-overlay" href="#servicios" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#servicios" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-calendar-days"></i></div>
                         <div><span class="modal-label">Admisiones</span>
@@ -1574,9 +1584,9 @@
 
             <!-- MODAL CARNÉ -->
             <div class="modal" id="modal-carne">
-                <a class="modal-overlay" href="#campus" aria-label="Cerrar"></a>
+                <a class="modal-overlay" href="#cerrar" aria-label="Cerrar"></a>
                 <div class="modal-content">
-                    <a class="modal-close" href="#campus" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
+                    <a class="modal-close" href="#cerrar" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></a>
                     <div class="modal-header">
                         <div class="modal-icon"><i class="fa-solid fa-id-card"></i></div>
                         <div><span class="modal-label">Registro y Matrícula</span>
