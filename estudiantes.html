@@ -73,6 +73,7 @@
             color: var(--text);
             background: var(--white);
             overflow-x: clip;
+            position: relative;          /* referencia del botón "Volver arriba" */
         }
 
         /* ---------- Base ---------- */
@@ -890,6 +891,47 @@
         }
 
         /* =====================================================================
+           BOTÓN "VOLVER ARRIBA" (sin JavaScript)
+           El carril empieza dos pantallas más abajo del inicio y llega hasta el
+           final; el botón va pegado (sticky) abajo a la derecha de la pantalla.
+           Hasta bajar una pantalla el carril queda fuera de vista y el botón no
+           aparece. href="#top" sube al inicio del documento.
+        ===================================================================== */
+        .unal-app .to-top-rail {
+            position: absolute;
+            top: 200vh;
+            bottom: 0;
+            right: 24px;
+            z-index: 50;
+            width: 52px;
+            pointer-events: none;
+        }
+
+        .unal-app .to-top {
+            position: sticky;
+            top: calc(100vh - 76px);
+            top: calc(100dvh - 76px);
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--primary);
+            color: var(--azul);
+            font-size: 1.3rem;
+            box-shadow: 0 8px 22px rgba(4, 41, 61, 0.22);
+            pointer-events: auto;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .unal-app .to-top:hover,
+        .unal-app .to-top:focus-visible {
+            background: var(--primary-hover);
+            color: var(--azul);
+            transform: translateY(-3px);
+        }
+
+        /* =====================================================================
            RESPONSIVE
         ===================================================================== */
         @media (max-width: 1050px) {
@@ -955,6 +997,18 @@
         @media (max-width: 480px) {
             .unal-app .hero {
                 min-height: 45vh;
+            }
+
+            .unal-app .to-top-rail {
+                right: 14px;
+                width: 46px;
+            }
+
+            .unal-app .to-top {
+                top: calc(100vh - 64px);
+                top: calc(100dvh - 64px);
+                width: 46px;
+                height: 46px;
             }
         }
 
@@ -1634,6 +1688,11 @@
                 </div>
             </div>
 
+        <!-- Botón "Volver arriba": aparece al bajar más de una pantalla -->
+        <div class="to-top-rail">
+            <a class="to-top" href="#top" aria-label="Volver arriba"><i class="fa-solid fa-chevron-up"
+                    aria-hidden="true"></i></a>
+        </div>
     </div><!-- /.unal-app -->
 </body>
 
