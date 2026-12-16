@@ -16,10 +16,30 @@
            Un solo bloque de estilos. Todo está encapsulado en .unal-app
            (sin :root) para no chocar con la plantilla de Joomla.
         ===================================================================== */
-        /* En Joomla la plantilla ya carga Ancizar Sans: este @import se puede quitar al montar. */
-        @import url("https://fonts.googleapis.com/css2?family=Ancizar+Sans:wght@400;700&display=swap");
+        /* =====================================================================
+           TIPOGRAFÍA OFICIAL UNAL (Ancizar Sans Variable)
+           Mismo nombre de familia que carga Joomla 6 ('UNAL Ancizar Sans Variable JPCHB').
+           Sustitutos de respaldo: Encode Sans o Inter.
+        ===================================================================== */
+        @font-face {
+            font-family: 'UNAL Ancizar Sans Variable JPCHB';
+            src: url('./assets/fonts/AncizarSans-VariableFont_wght.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: normal;
+            font-display: swap;
+        }
 
-        /* ---------- Escudo anti-Joomla (igual que el Home de Minas) ---------- */
+        @font-face {
+            font-family: 'UNAL Ancizar Sans Variable JPCHB';
+            src: url('./assets/fonts/AncizarSans-Italic-VariableFont_wght.ttf') format('truetype');
+            font-weight: 100 900;
+            font-style: italic;
+            font-display: swap;
+        }
+
+        /* =====================================================================
+           ESCUDO ANTI-JOOMLA 6 (RESET SCOPED Y BLINDAJE DE CONTENEDORES)
+        ===================================================================== */
         body {
             margin: 0;
             padding: 0;
@@ -29,18 +49,47 @@
             max-width: none !important;
         }
 
+        /* Forzar a los contenedores padre de Joomla a ocupar el 100% del ancho real
+           (elimina espacios en blanco verticales en pantallas grandes) */
+        .row.rspace.component-row,
+        .component-main-col,
+        .main-container.detalle,
+        .grid-child.container-component,
+        .com-content-article.item-page,
+        .com-content-article__body {
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+        }
+
+        /* Solución a las líneas verticales y márgenes laterales en Joomla (.unal-content) */
         .unal-content:has(.unal-app) {
             padding-left: 0 !important;
             padding-right: 0 !important;
         }
 
-        /* Neutraliza las líneas decorativas que Joomla agrega a los H1 */
+        @media (max-width: 767.98px) {
+            .unal-content,
+            .unal-content:has(.unal-app) {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                margin-left: 0 !important;
+                margin-right: 0 !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+            }
+        }
+
+        /* Neutraliza las líneas decorativas que Joomla agrega a los títulos */
         .unal-app h1::before,
-        .unal-app h1::after {
+        .unal-app h1::after,
+        .unal-app h2::before,
+        .unal-app h2::after {
             content: none !important;
             display: none !important;
         }
-
         @media (prefers-reduced-motion: no-preference) {
             html {
                 scroll-behavior: smooth;
@@ -65,18 +114,21 @@
             --modal-shadow: 0 25px 70px rgba(4, 41, 61, 0.25);
             --radius: 16px;
             --container: 1180px;
-            --font: "Ancizar Sans", Tahoma, Geneva, sans-serif;
+            --font: 'UNAL Ancizar Sans Variable JPCHB', 'Encode Sans', 'Inter', sans-serif;
 
-            font-family: var(--font);
+            font-family: var(--font) !important;
             font-size: 16px;
             line-height: 1.6;
             color: var(--text);
             background: var(--white);
             overflow-x: clip;
             position: relative;          /* referencia del botón "Volver arriba" */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         /* ---------- Base ---------- */
+        .unal-app,
         .unal-app *,
         .unal-app *::before,
         .unal-app *::after {
@@ -85,36 +137,39 @@
 
         .unal-app p {
             margin: 0;
+            font-family: var(--font) !important;
         }
 
-        /* unal.css de la plantilla fuerza tamaño, margen e interlineado de los
-           títulos con !important; por eso aquí también se usa !important. */
+        /* unal.css de la plantilla fuerza tamaño, margen, fuente, borde e interlineado de los
+           títulos con !important; por eso aquí también se blinda con especificidad e !important. */
         .unal-app h1,
         .unal-app h2,
         .unal-app h3,
         .unal-app h4 {
             margin: 0 !important;
-            font-family: var(--font);
+            padding: 0 !important;
+            border: none !important;
+            background: none !important;
+            text-transform: none !important;
+            font-family: var(--font) !important;
+            font-weight: 700 !important;
+            font-style: italic !important;
             line-height: 1.25 !important;
         }
 
-        .unal-app a:hover {
-            text-decoration: none;
-        }
-
-        .unal-app h1,
-        .unal-app h2,
-        .unal-app h3,
-        .unal-app h4,
         .unal-app strong {
             font-weight: 700;
         }
 
-        .unal-app a {
+        .unal-app a,
+        .unal-app a:link,
+        .unal-app a:visited,
+        .unal-app a:hover,
+        .unal-app a:focus,
+        .unal-app a:active {
             color: inherit;
-            text-decoration: none;
+            text-decoration: none !important;
         }
-
         .unal-app img {
             max-width: 100%;
             height: auto;
@@ -268,62 +323,92 @@
         }
 
         /* ---------- Botones ---------- */
-        .unal-app .btn {
+        .unal-app .btn,
+        .unal-app a.btn,
+        .unal-app a.btn:link,
+        .unal-app a.btn:visited,
+        .unal-app a.btn:active,
+        .unal-app a.btn:focus {
             min-height: 48px;
-            display: inline-flex;
+            display: inline-flex !important;
             align-items: center;
             justify-content: center;
             gap: 9px;
-            padding: 0 24px;
-            border: 2px solid transparent;
+            padding: 0 24px !important;
+            border: 2px solid transparent !important;
             border-radius: 8px;
-            font-family: var(--font);
-            font-size: 1rem;
-            font-weight: 700;
-            line-height: 1.2;
-            text-decoration: none;
+            font-family: var(--font) !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            font-style: italic !important;
+            line-height: 1.2 !important;
+            text-decoration: none !important;
+            text-indent: 0 !important;
+            overflow: visible !important;
             cursor: pointer;
-            background-image: none;      /* quita degradados y sombras de Bootstrap */
-            box-shadow: none;
-            text-shadow: none;
+            background-image: none !important;      /* quita degradados y sombras de Bootstrap */
+            box-shadow: none !important;
+            text-shadow: none !important;
             transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
         }
 
-        .unal-app .hero-actions .btn {
-            min-height: 54px;
-            padding: 0 30px;
-            font-size: 1.05rem;
+        .unal-app a.btn strong,
+        .unal-app a.btn b {
+            font-weight: inherit !important;
+            color: inherit !important;
         }
 
-        .unal-app .btn-primary {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: var(--azul);
+        .unal-app .hero-actions .btn,
+        .unal-app .hero-actions a.btn,
+        .unal-app .hero-actions a.btn:link,
+        .unal-app .hero-actions a.btn:visited,
+        .unal-app .hero-actions a.btn:active,
+        .unal-app .hero-actions a.btn:focus {
+            min-height: 54px;
+            padding: 0 30px !important;
+            font-size: 1.05rem !important;
+        }
+
+        .unal-app .btn-primary,
+        .unal-app a.btn-primary,
+        .unal-app a.btn-primary:link,
+        .unal-app a.btn-primary:visited {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            color: var(--azul) !important;
         }
 
         .unal-app .btn-primary:hover,
         .unal-app .btn-primary:focus,
-        .unal-app .btn-primary:active {
-            background: var(--primary-hover);
-            border-color: var(--primary-hover);
-            color: var(--azul);
+        .unal-app .btn-primary:active,
+        .unal-app a.btn-primary:hover,
+        .unal-app a.btn-primary:focus,
+        .unal-app a.btn-primary:active {
+            background-color: var(--primary-hover) !important;
+            border-color: var(--primary-hover) !important;
+            color: var(--azul) !important;
             transform: translateY(-2px);
         }
 
-        .unal-app .btn-secondary {
-            background: transparent;
-            border-color: var(--azul);
-            color: var(--azul);
+        .unal-app .btn-secondary,
+        .unal-app a.btn-secondary,
+        .unal-app a.btn-secondary:link,
+        .unal-app a.btn-secondary:visited {
+            background-color: transparent !important;
+            border-color: var(--azul) !important;
+            color: var(--azul) !important;
         }
 
         .unal-app .btn-secondary:hover,
         .unal-app .btn-secondary:focus,
-        .unal-app .btn-secondary:active {
-            background: var(--azul);
-            border-color: var(--azul);
-            color: var(--white);
+        .unal-app .btn-secondary:active,
+        .unal-app a.btn-secondary:hover,
+        .unal-app a.btn-secondary:focus,
+        .unal-app a.btn-secondary:active {
+            background-color: var(--azul) !important;
+            border-color: var(--azul) !important;
+            color: var(--white) !important;
         }
-
         /* ---------- Encabezados de sección ---------- */
         .unal-app .section-heading {
             max-width: 700px;
@@ -359,10 +444,10 @@
         .unal-app .section-heading h2,
         .unal-app .contact-box h2 {
             margin-bottom: 14px !important;
-            color: var(--azul);
+            color: var(--azul) !important;
             font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.6rem) !important;
             line-height: 1.15 !important;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.01em !important;
         }
 
         .unal-app .section-heading p {
@@ -412,7 +497,7 @@
 
         .unal-app .hub-card h3 {
             margin-bottom: 10px !important;
-            color: var(--azul);
+            color: var(--azul) !important;
             font-size: 1.1rem !important;
         }
 
@@ -484,7 +569,7 @@
 
         .unal-app .admission-card h3 {
             margin-bottom: 9px !important;
-            color: var(--azul);
+            color: var(--azul) !important;
             font-size: 1.05rem !important;
         }
 
@@ -549,6 +634,7 @@
             justify-content: space-between;
             gap: 16px;
             color: var(--azul);
+            font-family: var(--font) !important;
             font-weight: 700;
             list-style: none;
             cursor: pointer;
@@ -575,18 +661,20 @@
             font-size: 0.92rem;
         }
 
-        .unal-app details p a {
-            color: var(--primary-text);
+        .unal-app details p a,
+        .unal-app details p a:link,
+        .unal-app details p a:visited {
+            color: var(--primary-text) !important;
             font-weight: 700;
-            text-decoration: underline;
+            text-decoration: underline !important;
             text-underline-offset: 3px;
         }
 
-        .unal-app details p a:hover {
-            color: var(--azul);
-            text-decoration: underline;
+        .unal-app details p a:hover,
+        .unal-app details p a:focus {
+            color: var(--azul) !important;
+            text-decoration: underline !important;
         }
-
         /* =====================================================================
            CONTACTO
         ===================================================================== */
@@ -607,7 +695,7 @@
         }
 
         .unal-app .contact-box h2 {
-            color: var(--white);
+            color: var(--white) !important;
         }
 
         .unal-app .contact-box p {
@@ -620,7 +708,11 @@
             gap: 10px;
         }
 
-        .unal-app .contact-options a {
+        .unal-app .contact-options a,
+        .unal-app .contact-options a:link,
+        .unal-app .contact-options a:visited,
+        .unal-app .contact-options a:active,
+        .unal-app .contact-options a:focus {
             display: flex;
             align-items: center;
             gap: 14px;
@@ -667,21 +759,22 @@
            enlazando de vuelta a la sección de origen)
         ===================================================================== */
         .unal-app .modal {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            display: none;
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999 !important;
+            display: none !important;
             align-items: center;
             justify-content: center;
             padding: 25px;
+            background: transparent !important;
+            overflow: visible !important;
         }
 
         /* Se cierra con href="#cerrar": como ese id no existe, la ventana se oculta
            y el navegador no mueve la página. */
         .unal-app .modal:target {
-            display: flex;
+            display: flex !important;
         }
-
         .unal-app .modal-overlay {
             position: absolute;
             inset: 0;
@@ -693,14 +786,14 @@
         .unal-app .modal-content {
             position: relative;
             z-index: 2;
-            width: min(100%, 720px);
+            width: min(100%, 720px) !important;
             max-height: 88vh;
             overflow-y: auto;
-            padding: 35px;
-            border: none;
-            border-radius: 18px;
-            background: var(--white);
-            box-shadow: var(--modal-shadow);
+            padding: 35px !important;
+            border: none !important;
+            border-radius: 18px !important;
+            background: var(--white) !important;
+            box-shadow: var(--modal-shadow) !important;
             animation: modalAppear 0.25s ease;
         }
 
@@ -709,7 +802,10 @@
             to   { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .unal-app .modal-close {
+        .unal-app .modal-close,
+        .unal-app a.modal-close,
+        .unal-app a.modal-close:link,
+        .unal-app a.modal-close:visited {
             position: absolute;
             top: 20px;
             right: 20px;
@@ -718,24 +814,24 @@
             display: grid;
             place-items: center;
             border-radius: 50%;
-            background: var(--background);
-            color: var(--azul);
-            text-decoration: none;
+            background: var(--background) !important;
+            color: var(--azul) !important;
+            text-decoration: none !important;
         }
 
-        .unal-app .modal-close:hover {
-            background: var(--primary);
+        .unal-app .modal-close:hover,
+        .unal-app a.modal-close:hover {
+            background: var(--primary) !important;
         }
-
         /* Bootstrap (plantilla Joomla) pone padding, borde y space-between en .modal-header */
         .unal-app .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
             gap: 16px;
-            margin-bottom: 20px;
-            padding: 0 45px 0 0;
-            border-bottom: none;
+            margin-bottom: 20px !important;
+            padding: 0 45px 0 0 !important;
+            border-bottom: none !important;
         }
 
         .unal-app .modal-icon {
@@ -760,7 +856,7 @@
 
         .unal-app .modal-header h2 {
             margin-top: 2px !important;
-            color: var(--azul);
+            color: var(--azul) !important;
             font-size: 1.55rem !important;
             line-height: 1.2 !important;
         }
@@ -907,7 +1003,10 @@
             pointer-events: none;
         }
 
-        .unal-app .to-top {
+        .unal-app .to-top,
+        .unal-app a.to-top,
+        .unal-app a.to-top:link,
+        .unal-app a.to-top:visited {
             position: sticky;
             top: calc(100vh - 76px);
             top: calc(100dvh - 76px);
@@ -916,8 +1015,8 @@
             width: 52px;
             height: 52px;
             border-radius: 12px;
-            background: var(--primary);
-            color: var(--azul);
+            background: var(--primary) !important;
+            color: var(--azul) !important;
             font-size: 1.3rem;
             box-shadow: 0 8px 22px rgba(4, 41, 61, 0.22);
             pointer-events: auto;
@@ -925,12 +1024,13 @@
         }
 
         .unal-app .to-top:hover,
-        .unal-app .to-top:focus-visible {
-            background: var(--primary-hover);
-            color: var(--azul);
+        .unal-app .to-top:focus-visible,
+        .unal-app a.to-top:hover,
+        .unal-app a.to-top:focus-visible {
+            background: var(--primary-hover) !important;
+            color: var(--azul) !important;
             transform: translateY(-3px);
         }
-
         /* =====================================================================
            RESPONSIVE
         ===================================================================== */
@@ -982,11 +1082,11 @@
             }
 
             .unal-app .modal-content {
-                padding: 28px 20px;
+                padding: 28px 20px !important;
             }
 
             .unal-app .modal-header {
-                align-items: flex-start;
+                align-items: flex-start !important;
             }
 
             .unal-app .modal-header h2 {
@@ -1004,7 +1104,10 @@
                 width: 46px;
             }
 
-            .unal-app .to-top {
+            .unal-app .to-top,
+            .unal-app a.to-top,
+            .unal-app a.to-top:link,
+            .unal-app a.to-top:visited {
                 top: calc(100vh - 64px);
                 top: calc(100dvh - 64px);
                 width: 46px;
